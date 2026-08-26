@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Swagat Restaurant | Naugaon, Odisha</title>
+
+    <meta name="description"
+          content="Swagat Restaurant Naugaon, Tihuda, Odisha. Delicious and affordable meals, biryani, naan, butter chicken and more.">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <span>🍴</span>
+        <div>
+            <h2>Swagat</h2>
+            <small>Restaurant</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="cart-btn" onclick="openCart()">
+        🛒 Cart
+        <span id="cartCount">0</span>
+    </button>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="rating">
+            ⭐ 4.3 / 5
+            <span>• 15 Reviews</span>
+        </div>
+
+        <h1>
+            Delicious Food,<br>
+            <span>Made With Love ❤️</span>
+        </h1>
+
+        <p>
+            Welcome to Swagat Restaurant. Enjoy tasty,
+            affordable and fresh food with your family and friends.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#menu" class="btn primary">
+                🍽️ View Menu
+            </a>
+
+            <a href="tel:+919668840694" class="btn secondary">
+                📞 Call Now
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="{{ url_for('static',
+                    filename='images/chicken-biryani.jpg') }}"
+             alt="Chicken Biryani">
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="feature">
+        <div class="feature-icon">🍛</div>
+        <h3>Quality Food</h3>
+        <p>Fresh and delicious food.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">💰</div>
+        <h3>Affordable Price</h3>
+        <p>Good food at great prices.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">👨‍👩‍👧‍👦</div>
+        <h3>Family Friendly</h3>
+        <p>Perfect for families and groups.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h3>Delivery</h3>
+        <p>Food delivery available.</p>
+    </div>
+
+</section>
+
+
+<!-- ================= MENU ================= -->
+
+<section class="menu-section" id="menu">
+
+    <div class="section-heading">
+
+        <span>OUR MENU</span>
+
+        <h2>Delicious Food Menu</h2>
+
+        <p>
+            Fresh, tasty and affordable dishes prepared for you.
+        </p>
+
+    </div>
+
+
+    <div class="menu-grid">
+
+
+        <!-- Chicken Meal -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/chicken-biryani.jpg') }}"
+                     alt="Chicken Meal">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹100</div>
+
+                <h3>Chicken Meal</h3>
+
+                <p>Delicious chicken meal with rice and sides.</p>
+
+                <button onclick="addToCart('Chicken Meal',100)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Chicken Biryani -->
+
+        <div class="food-card featured">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/chicken-biryani.jpg') }}"
+                     alt="Chicken Biryani">
+
+                <span class="badge">POPULAR</span>
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹130</div>
+
+                <h3>Chicken Biryani</h3>
+
+                <p>Flavorful biryani with tender chicken.</p>
+
+                <button onclick="addToCart('Chicken Biryani',130)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Veg Biryani -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/egg.jpg') }}"
+                     alt="Veg Biryani">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹110</div>
+
+                <h3>Veg Biryani</h3>
+
+                <p>Fragrant rice cooked with fresh vegetables.</p>
+
+                <button onclick="addToCart('Veg Biryani',110)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Mutton Meal -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/chicken-biryani.jpg') }}"
+                     alt="Mutton Meal">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹220</div>
+
+                <h3>Mutton Meal</h3>
+
+                <p>Rich and delicious mutton meal.</p>
+
+                <button onclick="addToCart('Mutton Meal',220)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Veg Meal -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/egg.jpg') }}"
+                     alt="Veg Meal">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹60</div>
+
+                <h3>Veg Meal</h3>
+
+                <p>Complete vegetarian meal.</p>
+
+                <button onclick="addToCart('Veg Meal',60)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Fish Meal -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/chicken-biryani.jpg') }}"
+                     alt="Fish Meal">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹70</div>
+
+                <h3>Fish Meal</h3>
+
+                <p>Fresh and delicious fish meal.</p>
+
+                <button onclick="addToCart('Fish Meal',70)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Egg Meal -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/egg.jpg') }}"
+                     alt="Egg Meal">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹70</div>
+
+                <h3>Egg Meal</h3>
+
+                <p>Tasty egg meal served fresh.</p>
+
+                <button onclick="addToCart('Egg Meal',70)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Naan -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/naan.jpg') }}"
+                     alt="Naan">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹25</div>
+
+                <h3>Naan</h3>
+
+                <p>Soft and freshly baked naan.</p>
+
+                <button onclick="addToCart('Naan',25)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Butter Naan -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/naan.jpg') }}"
+                     alt="Butter Naan">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹30</div>
+
+                <h3>Butter Naan</h3>
+
+                <p>Soft naan topped with delicious butter.</p>
+
+                <button onclick="addToCart('Butter Naan',30)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Butter Paneer Masala -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/egg.jpg') }}"
+                     alt="Butter Paneer Masala">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹100</div>
+
+                <h3>Butter Paneer Masala</h3>
+
+                <p>Creamy paneer cooked in rich masala gravy.</p>
+
+                <button onclick="addToCart('Butter Paneer Masala',100)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Butter Chicken -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/chicken-biryani.jpg') }}"
+                     alt="Butter Chicken">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹120</div>
+
+                <h3>Butter Chicken</h3>
+
+                <p>Creamy and flavorful chicken curry.</p>
+
+                <button onclick="addToCart('Butter Chicken',120)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Mushroom -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/egg.jpg') }}"
+                     alt="Mushroom">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹110</div>
+
+                <h3>Mushroom</h3>
+
+                <p>Delicious mushroom preparation.</p>
+
+                <button onclick="addToCart('Mushroom',110)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Egg Omelet -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+
+                <img src="{{ url_for('static',
+                     filename='images/egg.jpg') }}"
+                     alt="Egg Omelet">
+
+            </div>
+
+            <div class="food-info">
+
+                <div class="price">₹40</div>
+
+                <h3>Egg Omelet</h3>
+
+                <p>Freshly prepared tasty egg omelet.</p>
+
+                <button onclick="addToCart('Egg Omelet',40)">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <div class="about-image">
+
+        <img src="{{ url_for('static',
+             filename='images/naan.jpg') }}"
+             alt="Swagat Restaurant Food">
+
+    </div>
+
+    <div class="about-content">
+
+        <span>ABOUT SWAGAT</span>
+
+        <h2>Good Food. Good Price. Good Memories.</h2>
+
+        <p>
+            Swagat Restaurant is a casual family-friendly restaurant
+            located in Naugaon, Tihuda, Odisha.
+        </p>
+
+        <p>
+            We are known for affordable prices, generous portions
+            and delicious rice, dal, meal, biryani and other dishes.
+        </p>
+
+        <div class="about-list">
+
+            <div>✓ Affordable prices</div>
+            <div>✓ Quality food</div>
+            <div>✓ Family friendly atmosphere</div>
+            <div>✓ Dine-in & Delivery</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <div class="section-heading">
+
+        <span>VISIT US</span>
+
+        <h2>Contact Swagat Restaurant</h2>
+
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+
+            <div>📍</div>
+
+            <h3>Address</h3>
+
+            <p>
+                Shop No. 2, Road,<br>
+                Naugaon, Tihuda,<br>
+                Odisha 754113
+            </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <div>📞</div>
+
+            <h3>Phone</h3>
+
+            <p>
+                +91 96688 40694
+            </p>
+
+            <a href="tel:+919668840694">
+                Call Restaurant
+            </a>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <div>🍽️</div>
+
+            <h3>Service</h3>
+
+            <p>
+                Dine-in<br>
+                Delivery
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        🍴 Swagat Restaurant
+    </div>
+
+    <p>
+        Delicious food at affordable prices.
+    </p>
+
+    <p class="copyright">
+        © 2026 Swagat Restaurant. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- ================= CART MODAL ================= -->
+
+<div class="cart-modal" id="cartModal">
+
+    <div class="cart-box">
+
+        <button class="close" onclick="closeCart()">×</button>
+
+        <h2>🛒 Your Order</h2>
+
+        <div id="cartItems">
+            <p class="empty-cart">
+                Your cart is empty.
+            </p>
+        </div>
+
+        <div class="cart-total">
+
+            <strong>Total:</strong>
+
+            <span id="cartTotal">₹0</span>
+
+        </div>
+
+        <button class="order-btn" onclick="placeOrder()">
+            📲 Order on WhatsApp
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
